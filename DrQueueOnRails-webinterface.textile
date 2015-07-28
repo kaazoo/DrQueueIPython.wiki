@@ -1,0 +1,10 @@
+h1. DrQueueOnRails webinterface
+
+* A port of DrQueueOnRails to DrQueueIPython + Rails3 + MongoDB is in development.
+* See https://ssl.drqueue.org/gitweb?p=DrQueueOnRails.git;a=log;h=refs/heads/rails3_mongodb for more information.
+
+
+h2. Current status
+
+* Job actions: create, list, show, start, stop, delete
+* Missing: user authentication, UI redsign
