@@ -1,0 +1,37 @@
+h1. Startup
+
+read [[SetupAndConfiguration]] first
+
+read [[Command_line]] after this page
+
+
+
+h2. Master (including storage)
+
+* define environment variables:
+<pre>
+# external IP address reachable via SSH to slave nodes
+export DRQUEUE_MASTER=10.1.2.3
+
+# SSH account for connecting slave nodes
+export DRQUEUE_SSH_USER=user
+</pre>
+
+* start master daemon in verbose mode (first time use):
+<pre>
+drqueue master -v
+</pre>
+
+
+h2. Slave
+
+* mount sshfs of master node:
+<pre>
+mkdir -p /usr/local/drqueue
+sshfs user@10.1.2.3:/usr/local/drqueue /usr/local/drqueue
+</pre>
+
+* start slave daemon in verbose mode (first time use):
+<pre>
+drqueue slave -v
+</pre>
