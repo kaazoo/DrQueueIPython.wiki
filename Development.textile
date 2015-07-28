@@ -1,0 +1,21 @@
+h1. Development
+
+Everybody is welcome to join development. :)
+
+
+h2. Repositories
+
+There is a Git repository at drqueue.org https://ssl.drqueue.org/git/DrQueueIPython.git and another at Github https://github.com/kaazoo/DrQueueIPython .
+
+
+h2. Bugs / TODOs
+
+Tickets can be watched at https://ssl.drqueue.org/redmine/projects/drqueueipython/issues . New tickets can be created at https://ssl.drqueue.org/redmine/projects/drqueueipython/issues/new .
+
+Feel free to create tickets for whatever idea about DrQueue.
+
+
+h2. Writing script templates
+
+There is a template for you to create new templates for any renderer at https://ssl.drqueue.org/redmine/projects/drqueueipython/repository/revisions/master/annotate/etc/_template.py .
+Start with a copy and modify it for the new renderer you want to support.
