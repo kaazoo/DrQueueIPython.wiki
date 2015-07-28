@@ -1,9 +1,6 @@
 h1. Setup and configuration
 
 
-{{toc}}
-
-
 h2. Simple install
 
 h3. Install dependencies
