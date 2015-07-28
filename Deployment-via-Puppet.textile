@@ -1,0 +1,55 @@
+h1. Deployment via Puppet
+
+h2. Preparation
+
+* install Ubuntu 12.04 LTS x64 Server
+* install additional packages:
+<pre>
+git
+</pre>
+* install Puppet from PuppetLabs repository:
+<pre>
+wget http://apt.puppetlabs.com/puppetlabs-release-precise.deb
+dpkg -i puppetlabs-release-precise.deb
+aptitude update
+aptitude install puppet
+</pre>
+
+h2. Puppet modules and manifest
+
+* create directory structure:
+<pre>
+mkdir -p puppet/modules
+cd puppet/modules
+</pre>
+* clone Puppet modules:
+<pre>
+puppet module install --modulepath . puppetlabs/apt
+git clone https://github.com/kaazoo/puppet-ipython.git ipython
+git clone https://github.com/kaazoo/puppet-drqueueipython.git drqueueipython
+</pre>
+* Manifest for master node '~/puppet/rendermaster.pp':
+<pre>
+class { 'drqueueipython':
+  role       => 'master',
+  master     => 'MASTER_IP',
+  public_key => 'AAAABBBBBCCCCC....',
+}
+
+include drqueueipython
+</pre>
+* Manifest for slave node '~/puppet/renderslave.pp':
+<pre>
+class { 'drqueueipython':
+  master => 'MASTER_IP',
+  public_key => 'ssh-rsa AAA....',
+  private_key => '-----BEGIN RSA PRIVATE KEY-----....',
+}
+
+include drqueueipython
+</pre>
+* Start deployment:
+<pre>
+cd ~/puppet
+sudo puppet apply --no-report --modulepath ~/puppet/modules ~/puppet/rendermaster.pp --verbose --noop
+</pre>
