@@ -1,0 +1,121 @@
+h1. Setup and configuration
+
+
+{{toc}}
+
+
+h2. Simple install
+
+h3. Install dependencies
+
+* "Mac OSX 10.7/10.8/10.9 - Homebrew Python 2.7":https://ssl.drqueue.org/redmine/projects/drqueueipython/wiki/SetupAndConfiguration#Mac-OSX-107108109-Homebrew-Python-27
+* "Ubuntu 12.04 LTS - Python 2.7":https://ssl.drqueue.org/redmine/projects/drqueueipython/wiki/SetupAndConfiguration#Ubuntu-1204-LTS-Python-27
+* "Windows 7 - Python 2.7":https://ssl.drqueue.org/redmine/projects/drqueueipython/wiki/SetupAndConfiguration#Windows-7-Python-27
+
+h3. Install stable release
+
+<pre>
+pip install DrQueueIPython
+</pre>
+
+
+h3. Install development version
+
+<pre>
+pip install --egg --upgrade git+https://github.com/kaazoo/DrQueueIPython
+</pre>
+
+
+h3. Create DrQueue directories (only on master / storage server)
+
+<pre>
+git clone https://github.com/kaazoo/DrQueueIPython.git
+cd DrQueueIPython
+# default path / owner
+python setup.py create_drqueue_dirs
+# custom path / owner
+python setup.py create_drqueue_dirs --owner=USER --group=staff --basepath=/usr/local/drqueue
+</pre>
+
+
+h2. Dependencies
+
+h3. Mac OSX 10.7/10.8/10.9 (Homebrew Python 2.7)
+
+* Install XCode & command line tools
+* Install Homebrew from http://mxcl.github.com/homebrew/
+* Install Python 2.7.x:
+<pre>
+brew install python
+</pre>
+* Install ZMQ:
+<pre>
+brew install zmq
+</pre>
+* Install MongoDB:
+<pre>
+brew install mongodb
+</pre>
+* Add Python script directory to PATH in ~/.profile:
+<pre>
+export PATH=$PATH:/usr/local/share/python
+</pre>
+* Install FUSE:
+<pre>
+brew install osxfuse
+sudo /bin/cp -RfX /usr/local/Cellar/osxfuse/2.6.2/Library/Filesystems/osxfusefs.fs /Library/Filesystems
+sudo chmod +s /Library/Filesystems/osxfusefs.fs/Support/load_osxfusefs
+</pre>
+* Install sshfs:
+<pre>
+brew install sshfs
+</pre>
+
+
+h3. Ubuntu 12.04 LTS (Python 2.7)
+
+* Python 2.7:
+<pre>
+aptitude install python2.7 python2.7-dev python2.7-pkg-resources
+</pre>
+* ZMQ:
+<pre>
+aptitude install libzmq-dev
+</pre>
+* MongoDB:
+<pre>
+aptitude install mongodb-server mongodb-dev
+</pre>
+* sshfs:
+<pre>
+aptitude install sshfs
+</pre>
+
+
+h3. Windows 7 (Python 2.7)
+
+* python-2.7.2 from http://ftp.python.org/ftp/python/2.7.2/python-2.7.2.msi
+* pyreadline-1.7 from http://launchpad.net/pyreadline/trunk/1.7/+download/pyreadline-1.7.win32.exe
+* pyzmq-2.1.7 (2.1.9 didn't work) from https://github.com/downloads/zeromq/pyzmq/pyzmq-2.1.7.win32-py2.7.msi
+* add c:\python27 and c:\python27\scripts to PATH environment variable
+* add c:\python27\lib and c:\python27\lib\site-packages to PYTHONPATH environment variable
+* install sshfs:
+** MVC Redist 2005 SP1 from http://www.microsoft.com/downloads/details.aspx?familyid=200B2FD9-AE1A-4A14-984D-389C36F85647
+** Dokan library from http://dokan-dev.net/wp-content/uploads/DokanInstall_0.6.0.exe
+** Dokan SSHFS 0.2.0.1226 from http://dokan-dev.net/wp-content/uploads/dokan-sshfs-0201226.zip
+** overwrite DokanNet.dll and DokanSSHFS.exe with Dokan SSHFS 0.6.0 from http://dokan-dev.net/wp-content/uploads/dokan-sshfs-0.6.0.zip
+
+
+h2. Email notification
+
+* There is an example configuration file 'email_config.json.example' for email notifications. Copy it from the source directory to '~/.drqueue/email_config.json'.
+
+|*Field*|*Explaination*|
+|from|Sender|
+|smtp_server|SMTP server|
+|smtp_port|SMTP port|
+|smtp_auth|1: Use authentication for SMTP, 0: Don't use authentication for SMTP|
+|smtp_user|SMTP username|
+|smtp_passwd|SMTP password|
+|smtp_tls|1: Use TLS encryption, 0: Don't use TLS encryption|
+|smtp_ssl|1: Use SSL encryption, 0: Don't use SSL encryption|
