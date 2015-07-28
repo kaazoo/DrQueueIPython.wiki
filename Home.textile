@@ -1,6 +1,5 @@
 h1. DrQueueIPython
 
-{{toc}}
 
 h2. Motivation (work in progress)
 
