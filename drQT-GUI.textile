@@ -1,0 +1,41 @@
+h1. DrQT GUI
+
+
+h2. Graphical user interface drQt
+
+* There's a fork of hdd's drQt at https://github.com/kaazoo/drQt which was modified to work with DrQueueIPython.
+* Features:
+** Create new jobs
+** Control existing jobs
+** See connected render slaves
+* Requirements:
+** pyQt4
+** DrQueueIPython
+
+
+h2. Screenshots
+
+
+h3. Jobs view
+
+!drqt_jobs.png!
+
+
+h3. Slaves view
+
+!drqt_slaves.png!
+
+
+h3. New job - basic
+
+!drqt_newjob_basic.png!
+
+
+h3. New job - advanced
+
+!drqt_newjob_advanced.png!
+
+
+h3. New job - about
+
+!drqt_newjob_about.png!
